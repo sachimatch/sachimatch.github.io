@@ -12,18 +12,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css?v=16">
 
-  <!-- Pick the first screen before the page draws, so nothing flashes:
-       no address → Welcome, #cover → Folder cover, #contact → Contact,
-       anything else (#academic…) → Folders -->
+  <!-- A visit always starts on Welcome, even if the address carries a leftover
+       #work / #professional from an earlier visit (the screen is set before the
+       page draws, so nothing flashes). -->
   <script>
     (function (root) {
-      var id = location.hash.slice(1);
       root.classList.add('js');
       try { if (sessionStorage.getItem('openedFolders')) root.classList.add('has-opened-folders'); } catch (e) {}
-      root.dataset.screen = !id || id === 'welcome' ? 'welcome' : id === 'cover' ? 'cover' : id === 'contact' ? 'contact' : 'folders';
+      root.dataset.screen = 'welcome';
+      if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     })(document.documentElement);
   </script>
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
   <!-- Drawn once, reused below: the folder icon (Folder cover screen),
