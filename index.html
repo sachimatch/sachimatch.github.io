@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sachimat Chunchai · Portfolio</title>
+  <meta name="description" content="Portfolio of Sachimat Chunchai, a university student learning UX/UI design: academic projects and professional experience.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+
+  <!-- Pick the first screen before the page draws, so nothing flashes:
+       no address → Welcome, #cover → Folder cover, #contact → Contact,
+       anything else (#academic…) → Folders -->
+  <script>
+    (function (root) {
+      var id = location.hash.slice(1);
+      root.classList.add('js');
+      try { if (sessionStorage.getItem('openedFolders')) root.classList.add('has-opened-folders'); } catch (e) {}
+      root.dataset.screen = !id || id === 'welcome' ? 'welcome' : id === 'cover' ? 'cover' : id === 'contact' ? 'contact' : 'folders';
+    })(document.documentElement);
+  </script>
+  <script src="js/main.js?v=5" defer></script>
+</head>
+<body>
+  <!-- Drawn once, reused below: the folder icon (Folder cover screen),
+       the steel drawer handle and the paperclip (Contact screen) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Rough, slightly chewed letter edges for the headlines (used by --rough-edge in css/styles.css).
+           To make it smoother, lower the scale; to remove it, delete the "filter" lines in the CSS. -->
+      <filter id="rough-edge" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <linearGradient id="steel-shine" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FCFBF8"/>
+        <stop offset="0.5" stop-color="#DEDBD4"/>
+        <stop offset="1" stop-color="#A8A39A"/>
+      </linearGradient>
+      <linearGradient id="clip-shine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8E9296"/>
+        <stop offset="0.35" stop-color="#F4F5F6"/>
+        <stop offset="0.6" stop-color="#B9BDC1"/>
+        <stop offset="1" stop-color="#7D8185"/>
+      </linearGradient>
+    </defs>
+    <symbol id="drawer-pull" viewBox="0 0 160 50">
+      <rect x="12" y="0" width="20" height="9" rx="3.5" fill="#BDB9B1"/>
+      <rect x="128" y="0" width="20" height="9" rx="3.5" fill="#BDB9B1"/>
+      <path d="M22 5V30Q22 42 34 42H126Q138 42 138 30V5" fill="none" stroke="#8B867D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 5V30Q22 42 34 42H126Q138 42 138 30V5" fill="none" stroke="url(#steel-shine)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="folder-icon" viewBox="0 0 152 122">
+      <path d="M14 0H56Q61.5 0 64.8 4.4L71.6 13.2Q73.8 16 77.4 16H138Q152 16 152 30V108Q152 122 138 122H14Q0 122 0 108V14Q0 0 14 0Z"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <!-- ============ SCREEN 1: WELCOME ============ -->
+    <section class="screen welcome" id="welcome" aria-labelledby="welcome-title">
+      <h1 class="welcome__title" id="welcome-title" tabindex="-1">
+        <span>Welcome to</span> <span>Sachimat Chunchai's</span> <span>portfolio</span>
+      </h1>
+      <!-- An ID-card style photo, shown in black and white -->
+      <figure class="id-photo">
+        <!-- EDIT: swap in your original photo (same file name) for a sharper picture -->
+        <img src="assets/photo.jpg" alt="Sachimat Chunchai" width="266" height="254">
+      </figure>
+      <!-- EDIT: the line under the photo. Keep the two copies the same
+           (the second is the large, pale echo behind it). <br> starts a new line. -->
+      <div class="welcome__echo">
+        <p class="welcome__note">Professional experience<br> and academic projects,<br> filed by a student<br> learning to design<br> for people.</p>
+        <p class="welcome__ghost" aria-hidden="true">Professional experience<br> and academic projects,<br> filed by a student<br> learning to design<br> for people.</p>
+      </div>
+      <a class="pill" href="#cover">Tap to explore</a>
+
+      <!-- Shortcuts: only shown when someone comes back to Home after opening the folders
+           (js/main.js remembers that for the visit). "Tap to explore" still goes
+           through the Folder cover as usual. -->
+      <nav class="welcome-nav" aria-label="Shortcuts">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__item" href="#work">Selected works</a></li>
+          <li><a class="site-nav__item" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </section>
+
+<!-- ============ SCREEN 3: FOLDER COVER ============
+     A fawn-print fur folder (Sachimat's picture, cut in two: the back with
+     its tab and the tan folder inside, and the fur front) with materials
+     tucked in between. Point at it (or tab to it) and the materials slide
+     out; click it to open the folders. On touch screens the first tap
+     brings the materials out and the second tap opens the folders. -->
+<section class="screen cover" id="cover" aria-label="Portfolio folder" tabindex="-1">
+  <a class="cover-folder" href="#professional" aria-label="Open this folder">
+    <!-- back of the folder, with its tab and the tan folder inside -->
+    <img class="cover-folder__back" src="assets/fur-folder-back.jpg" alt="" width="1068" height="293">
+
+    <!-- the materials inside the folder -->
+    <span class="materials" aria-hidden="true">
+      <span class="material material--sheet"></span>
+      <span class="material material--moodboard">
+        <span class="moodboard__logo">SC</span>
+        <span class="moodboard__box moodboard__box--a"></span>
+        <span class="moodboard__box moodboard__box--b"></span>
+        <span class="moodboard__photo"></span>
+        <span class="moodboard__swatches"><span></span><span></span><span></span><span></span></span>
+        <svg class="binder-clip" viewBox="0 0 60 64"><path d="M14 30L20 4H40L46 30" fill="none" stroke="#1E1B18" stroke-width="4" stroke-linejoin="round"/><rect x="4" y="28" width="52" height="34" rx="4" fill="#1E1B18"/><rect x="8" y="31" width="44" height="4" rx="2" fill="#4A4540"/></svg>
+      </span>
+      <span class="material material--photo">
+        <span class="photo__image"><span class="photo__card">Sachimat<br>Chunchai<small>UX/UI design</small></span></span>
+      </span>
+      <span class="material material--swatch">
+        <span class="swatch__colour"></span>
+        <span class="swatch__name">Portfolio</span>
+        <span class="swatch__info">2026 · No. 01<br>Cream Folder</span>
+        <svg class="paperclip" viewBox="0 0 30 80"><path d="M20 18V60A7 7 0 0 1 6 60V12A10 10 0 0 1 26 12V58" fill="none" stroke="#9A958F" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+    </span>
+
+    <!-- front of the folder (tips forward a little when the folder opens) -->
+    <span class="cover-folder__pocket" aria-hidden="true">
+      <img class="cover-folder__front" src="assets/fur-folder-front.jpg" alt="" width="1068" height="680">
+    </span>
+  </a>
+  <!-- a hint under the folder: "Tap" on touch screens, "Click" with a mouse -->
+  <p class="cover-hint" aria-hidden="true">
+    <span class="go-tap">Tap the folder to open it</span>
+    <span class="go-click">Click the folder to open it</span>
+  </p>
+</section>
+
+    <!-- ============ FOLDERS ============
+         Each folder = one tab (button) + one panel (section).
+         On phones the words in <span class="tab__more"> are hidden so the tabs fit
+         (screen readers still read the full name).
+         To add a folder: copy a tab and a panel, give them a new id,
+         and give it a class like "is-academic" (colours are in css/styles.css, look for "Folder colours"). -->
+    <!-- Site menu (Sachimat's pill bar), shared by the Folders and Contact screens.
+         The black pill marks the page you're on and slides to the one you click. -->
+    <header class="site-head wrap">
+      <nav class="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__item" href="#welcome">Home</a></li>
+          <li><a class="site-nav__item" href="#work" aria-current="page">Selected works</a></li>
+          <li><a class="site-nav__item" href="#contact">Contact</a></li>
+        </ul>
+        <!-- the black pill that slides to the item you click (moved by js/main.js) -->
+        <span class="site-nav__pill" aria-hidden="true"></span>
+      </nav>
+    </header>
+
+    <section class="work wrap" id="work" aria-label="My work">
+      <div class="folders">
+        <div class="tabs" role="tablist" aria-label="Portfolio folders">
+          <button class="tab is-professional" type="button" role="tab" id="tab-professional" data-depth="0" aria-controls="professional" aria-selected="true">
+            <span class="tab__body"><span class="tab__label"><span class="tab__num" aria-hidden="true">01</span><span>Professional<span class="tab__more"> Experience</span></span></span></span>
+          </button>
+          <button class="tab is-academic" type="button" role="tab" id="tab-academic" data-depth="1" aria-controls="academic" aria-selected="false">
+            <span class="tab__body"><span class="tab__label"><span class="tab__num" aria-hidden="true">02</span><span>Academic<span class="tab__more"> Projects</span></span></span></span>
+          </button>
+        </div>
+
+        <!-- ---------- 01 PROFESSIONAL EXPERIENCE ---------- -->
+        <section class="panel is-professional" id="professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="0">
+          <div class="paper">
+            <div class="sheet">
+              <header class="sheet-head">
+                <h2>Professional experience</h2>
+                <p class="file-code">File 01 / 02</p>
+              </header>
+
+              <!-- EDIT: one <li class="entry"> per job or role. Copy one to add more.
+                   Change the tag to fit: Internship, Part-time, Freelance, Volunteer… -->
+              <ul class="entries">
+                <li class="entry">
+                  <div class="entry__meta">
+                    <span class="tag">Event experience</span>
+                    <span class="entry__date">December 2026</span>
+                  </div>
+                  <div class="entry__body">
+                    <!-- EDIT: the overview -->
+                    <h3>Roid's Studio — KKCREW Out Of Office</h3>
+                    <p class="entry__role">KOL Service &amp; Photo Delivery</p>
+                    <div class="entry__overview">
+                      <h4 class="label">Project overview</h4>
+                      <p>Participated in KKCREW Out Of Office, a thank-you gathering organized by KKday's Partnership Marketing team for influencers and KOLs who had previously collaborated with the team. Roid's Studio was hired to provide a Polaroid photography activity, where I assisted with booth operations and delivered digital copies of photos to the KOLs.</p>
+                    </div>
+                    <div class="entry__split">
+                      <!-- EDIT: project images. Save them in assets/projects as kkday-1.jpg,
+                           kkday-2.jpg … and fill in each [Title …] and [Description …].
+                           Add or remove <li class="gallery__item"> blocks to match the number of photos.
+                           (How the strip works: see the note in the first Academic project.) -->
+                      <div class="gallery" style="--ratio: 4 / 3">
+                        <div class="gallery__head">
+                          <h4 class="label">Project images</h4>
+                          <span class="gallery__hint" aria-hidden="true">Scroll <span class="gallery__arrow">↓</span></span>
+                        </div>
+                        <div class="gallery__window" tabindex="0" role="region" aria-label="KKday event images, scroll to see more">
+                          <ol class="gallery__strip">
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/kkday-1.jpg" alt="Me holding my staff badge in front of the KKCREW Out Of Office backdrop" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 01</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">01</span> <span class="gallery__text">On-site at KKCREW Out Of Office.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/kkday-2.jpg" alt="The Roid's Studio Polaroid camera and printed photo cards on the booth table" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 02</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">02</span> <strong class="gallery__title">Polaroid Booth</strong><br><span class="gallery__text">The Roid's Studio Polaroid setup.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/kkday-3.jpg" alt="Me and KKday's Partnership Marketing team in a selfie" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 03</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">03</span> <strong class="gallery__title">With the KKday Team</strong><br><span class="gallery__text">A selfie with KKday's Partnership Marketing team at the event.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/kkday-4.jpg" alt="Me and Roid's Studio's founder in front of the KKCREW Out Of Office backdrop" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 04</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">04</span> <strong class="gallery__title">With Roid's Founder</strong><br><span class="gallery__text">A photo with Roid's Studio's founder at the event backdrop.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/kkday-5.jpg" alt="Me and KKday's Partnership Marketing team in another selfie" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 05</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">05</span> <strong class="gallery__title">With the KKday Team Again</strong><br><span class="gallery__text">Another selfie with KKday's Partnership Marketing team.</span></figcaption>
+                              </figure>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="entry__notes">
+                        <div>
+                          <h4 class="label">What I did</h4>
+                          <ul>
+                            <li>Handled Roid's Studio's Polaroid booth setup and on-site operations.</li>
+                            <li>Scanned Polaroid photos into digital files and delivered them to the KOLs.</li>
+                            <li>Assisted KOLs with receiving their digital photos during the event.</li>
+                          </ul>
+                        </div>
+                        <div class="takeaway">
+                          <h4 class="label">What I learned</h4>
+                          <p>Through this event, I gained a better understanding of how KKday's Partnership Marketing team builds and maintains relationships with KOLs. I learned that partnership marketing goes beyond working together on campaigns but it also involves appreciating partners' contributions and maintaining relationships through activities such as thank-you events. I also got to observe the team's working culture and how the team interacted with partners.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="entry">
+                  <div class="entry__meta">
+                    <span class="tag">Internship</span>
+                    <span class="entry__date">June–August 2026</span>
+                  </div>
+                  <div class="entry__body">
+                    <!-- EDIT: the overview -->
+                    <h3>Airports of Thailand</h3>
+                    <p class="entry__role">Customer Service (Lost and Found)</p>
+                    <div class="entry__overview">
+                      <h4 class="label">Project overview</h4>
+                      <p>Completed an internship in the Customer Service Department at Suvarnabhumi Airport, gaining experience in assisting diverse background passengers, managing lost property records, and coordinating with internal and external departments. The role involved both front-desk service and back-office operations, providing insight into how lost property is handled throughout its storage and disposal process.</p>
+                    </div>
+                    <div class="entry__split">
+                      <!-- EDIT: project images, assets/projects/aot-1.jpg … -9.jpg
+                           (cut to 4:3 around what each photo shows; ID numbers, names, tag details
+                           and the certificate signature are blurred).
+                           Captions describe what each photo shows; change any that are wrong.
+                           (How the strip works: see the note in the first Academic project.) -->
+                      <div class="gallery" style="--ratio: 4 / 3">
+                        <div class="gallery__head">
+                          <h4 class="label">Project images</h4>
+                          <span class="gallery__hint" aria-hidden="true">Scroll <span class="gallery__arrow">↓</span></span>
+                        </div>
+                        <div class="gallery__window" tabindex="0" role="region" aria-label="Airports of Thailand images, scroll to see more">
+                          <ol class="gallery__strip">
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-1.jpg?v=2" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 01</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">01</span> <strong class="gallery__title">Intern Pass</strong><br><span class="gallery__text">Valid 2 June – 7 August 2026.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-2.jpg?v=2" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 02</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">02</span> <strong class="gallery__title">Unclaimed Luggage</strong><br><span class="gallery__text">Unclaimed bags to be given to the EOD team.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 03</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">03</span> <strong class="gallery__title">Disposal Day</strong><br><span class="gallery__text">Clearing out expired unclaimed items.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-4.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 04</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">04</span> <strong class="gallery__title">Lost Property Tags</strong><br><span class="gallery__text">Documenting 2,000 reference tags, used to track lost items, in Excel.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-5.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 05</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">05</span> <strong class="gallery__title">On Duty</strong><br><span class="gallery__text">Working the Lost and Found counter at the Satellite-1 terminal.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-6.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 06</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">06</span> <strong class="gallery__title">Lost and Found Office</strong><br><span class="gallery__text">The Lost and Found office in the main terminal.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-7.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 07</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">07</span> <strong class="gallery__title">Intern Friend and Senior</strong><br><span class="gallery__text">A photo with an intern friend and a senior.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-8.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 08</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">08</span> <strong class="gallery__title">Last Day</strong><br><span class="gallery__text">Farewell with the Customer Service (Lost Property) team.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/aot-9.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 09</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">09</span> <strong class="gallery__title">Certificate of Completion</strong><br><span class="gallery__text">Completed with an excellent evaluation result.</span></figcaption>
+                              </figure>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="entry__notes">
+                        <div>
+                          <h4 class="label">What I did</h4>
+                          <ul>
+                            <li>Managed the transfer and storage of unclaimed luggage in collaboration with Bellugg, an external baggage storage operator.</li>
+                            <li>Worked with the Explosive Ordnance Disposal (EOD) team to allocate luggage that had reached its one-year storage limit for use in their explosive testing activities.</li>
+                            <li>Coordinated work with the Waste Management Department to dispose of unclaimed items that had reached the end of their storage period.</li>
+                          </ul>
+                        </div>
+                        <div class="takeaway">
+                          <h4 class="label">What I learned</h4>
+                          <p>Through this internship, I learned to adapt my communication and service approach when working with passengers from different cultural backgrounds and nationalities. The international working environment helped me become more flexible, understand different needs, and provide service to people with diverse expectations. I also gained experience in communicating with both internal teams and external organizations to ensure that tasks were completed.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="entry">
+                  <div class="entry__meta">
+                    <span class="tag">Event experience</span>
+                    <span class="entry__date">October 2025</span>
+                  </div>
+                  <div class="entry__body">
+                    <h3>Roid's Studio — DNA Travel &amp; Fair 2025</h3>
+                    <p class="entry__role">Event Operations &amp; Promotional Collaboration</p>
+                    <div class="entry__overview">
+                      <h4 class="label">Project overview</h4>
+                      <p>Participated in DNA Travel &amp; Fair 2025 as a Roid's Studio booth exhibitor, showcasing the studio's Polaroid photography services. The event involved on-site operations, customer engagement, and a promotional collaboration with the event organizer through a Lucky Draw campaign.</p>
+                    </div>
+                    <div class="entry__split">
+                      <!-- EDIT: project images, assets/projects/dna-travel-fair-1.jpg … -7.jpg
+                           (cut to 4:3 around what each photo shows). Write a description in each
+                           [Description …]. (How the strip works: see the note in the first Academic project.) -->
+                      <div class="gallery" style="--ratio: 4 / 3">
+                        <div class="gallery__head">
+                          <h4 class="label">Project images</h4>
+                          <span class="gallery__hint" aria-hidden="true">Scroll <span class="gallery__arrow">↓</span></span>
+                        </div>
+                        <div class="gallery__window" tabindex="0" role="region" aria-label="DNA Travel &amp; Fair images, scroll to see more">
+                          <ol class="gallery__strip">
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 01</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">01</span> <strong class="gallery__title">Pre-Event Setup</strong><br><span class="gallery__text">Unloading booth materials before the event.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-2.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 02</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">02</span> <strong class="gallery__title">Day 1 (October 9)</strong><br><span class="gallery__text">First day of booth operations.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 03</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">03</span> <strong class="gallery__title">Day 2 (October 10)</strong><br><span class="gallery__text">Booth operations and a photo with the studio founder.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-4.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 04</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">04</span> <strong class="gallery__title">Day 3 (October 11)</strong><br><span class="gallery__text">A photo with the studio founder and team during the event.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-5.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 05</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">05</span> <strong class="gallery__title">Day 4 (October 12)</strong><br><span class="gallery__text">Final day of the event, with a photo alongside the studio founders.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-6.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 06</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">06</span> <span class="gallery__text">Photos of the booth display and promotional materials.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/dna-travel-fair-7.jpg" alt="" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 07</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">07</span> <strong class="gallery__title">Post-Event Breakdown</strong><br><span class="gallery__text">Packing up and clearing the booth after the event.</span></figcaption>
+                              </figure>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="entry__notes">
+                        <div>
+                          <h4 class="label">What I did</h4>
+                          <ul>
+                            <li>Prepared booth materials and coordinated pre-event setup, on-site arrangements, and post-event breakdown.</li>
+                            <li>Introduced the studio's photography services, assisted visitors with service inquiries, and guided customers through the photography process.</li>
+                            <li>Coordinated with photographers to ensure a smooth handover from customer inquiries and service arrangements to photo-taking.</li>
+                            <li>Adapted the promotion when some Lucky Draw entitlements remained unused, turning the remaining quota into a complimentary photo offer for event visitors with the organizer's approval.</li>
+                          </ul>
+                        </div>
+                        <div class="takeaway">
+                          <h4 class="label">What I learned</h4>
+                          <p>Through this experience, I learned to adapt promotional opportunities to actual customer participation rather than relying on the original campaign plan. I also gained a better understanding of how collaboration with event organizers can create additional value for both parties while making better use of available promotional resources.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 02 ACADEMIC PROJECTS ---------- -->
+        <section class="panel is-academic" id="academic" role="tabpanel" aria-labelledby="tab-academic" tabindex="0">
+          <div class="paper">
+            <div class="sheet">
+              <header class="sheet-head">
+                <h2>Academic projects</h2>
+                <p class="file-code">File 02 / 02</p>
+              </header>
+
+              <!-- EDIT: one <li class="entry"> per project. Copy one to add more. -->
+              <ul class="entries">
+                <li class="entry">
+                  <div class="entry__meta">
+                    <span class="tag">Coursework</span>
+                    <span class="entry__date">January–April 2024</span>
+                  </div>
+                  <div class="entry__body">
+                    <h3>Social Media Content Development</h3>
+                    <p class="entry__role">Social Media Trends and Practices</p>
+                    <div class="entry__overview">
+                      <h4 class="label">Project overview</h4>
+                      <p>Developed multi-format social media content for the British and American Studies program, covering study abroad, student activities, academic insights, and international internships.</p>
+                    </div>
+                    <!-- Pictures on the left, what you did and learned on the right (stacked on phones). -->
+                    <div class="entry__split">
+                      <!-- EDIT: project images, a board of same-size frames in two columns (the right
+                           column sits half a frame lower) inside a window you scroll through. It loops:
+                           scroll either way and it never ends.
+                           • Save your photos in the assets/projects folder as social-media-content-1.jpg,
+                             social-media-content-2.jpg … (or change each src to your file's name).
+                             An empty frame shows until the file is there.
+                           • Every frame is the same shape, set by --ratio below (4 / 5 is an Instagram
+                             portrait post, 1 / 1 square, 4 / 3 landscape). A photo fills its frame,
+                             so the edges of a photo of another shape are cut off.
+                           • alt="…" is what screen readers read out for the picture: say what it shows.
+                           • To add a picture, copy one <li class="pin"> … </li> and change the number. -->
+                      <div class="pins" style="--ratio: 4 / 5">
+                        <div class="gallery__head">
+                          <h4 class="label">Project images</h4>
+                          <span class="gallery__hint" aria-hidden="true">Scroll <span class="gallery__arrow">↓</span></span>
+                        </div>
+                        <div class="pins__window" tabindex="0" role="region" aria-label="Social media project images, scroll to see more">
+                          <ol class="pins__grid">
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-1.jpg" alt="Post: Activities for Basers (cover)" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 01</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-2.jpg" alt="Post: First Meet, its aims and two past posters" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 02</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-3.jpg" alt="Post: Thammasat Crazy Week and its daily themes" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 03</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-4.jpg" alt="Post: BAS Cheerleaders, how to be a cheerleader" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 04</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-5.jpg" alt="Post: Tha Phra Chan Game, the volleyball and football teams" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 05</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-6.jpg" alt="Post: Study Abroad Tips for the USA (cover)" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 06</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-7.jpg" alt="Post: criteria for exchange options at the University of California" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 07</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-8.jpg" alt="Post: nearby attractions for the University of California campuses" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 08</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-9.jpg" alt="Post: criteria for the exchange program at James Madison University, Virginia" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 09</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-10.jpg" alt="Post: nearby attractions around James Madison University" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 10</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-11.jpg" alt="Post: criteria for the exchange program at the University of Hawaii at Manoa" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 11</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-12.jpg" alt="Post: nearby attractions around the University of Hawaii" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 12</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-13.jpg" alt="Post: an exchange student perspective from a BAS Year 3 student" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 13</span>
+                              </div>
+                            </li>
+                            <li class="pin">
+                              <div class="pin__frame">
+                                <img src="assets/projects/social-media-content-14.jpg" alt="Post: 3 steps to become an exchange student" loading="lazy" onerror="this.remove()">
+                                <span class="pin__empty" aria-hidden="true">Image 14</span>
+                              </div>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="entry__notes">
+                        <div>
+                          <h4 class="label">What I did</h4>
+                          <ul>
+                            <li>Analyzed student insights and program identity to identify content opportunities.</li>
+                            <li>Aligned audience needs with brand objectives through collaborative ideation.</li>
+                            <li>Developed content concepts and visual materials across multiple formats.</li>
+                            <li>Refined creative outputs through class presentations and feedback.</li>
+                          </ul>
+                        </div>
+                        <div class="takeaway">
+                          <h4 class="label">What I learned</h4>
+                          <p>This project strengthened my ability to bring different perspectives and ideas together through collaboration and turn them into one cohesive creative direction. I learned to find common ground between audience needs and brand identity, while adapting my ideas through feedback and strategic thinking.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="entry">
+                  <div class="entry__meta">
+                    <span class="tag">Coursework</span>
+                    <span class="entry__date">January–April 2026</span>
+                  </div>
+                  <div class="entry__body">
+                    <h3>Improving Waste Disposal Behavior Through Bin Branding</h3>
+                    <p class="entry__role">Problem Solving Through Design Thinking</p>
+                    <div class="entry__overview">
+                      <h4 class="label">Project overview</h4>
+                      <p>A Design Thinking project addressing improper waste disposal among university students. The project explored how design could encourage better waste separation habits through more intuitive and accessible solutions. The initial concept was refined through field research, leading to the development of "Trash Station," a centralized waste-sorting system based on students' actual disposal behaviors.</p>
+                    </div>
+                    <div class="entry__split">
+                      <!-- EDIT: project images, assets/projects/bin-branding-1.jpg … -5.jpg (cut to 4:3).
+                           When a picture file is replaced, raise the ?v= number so browsers load the new one.
+                           (How the strip works: see the note in the first project above.) -->
+                      <div class="gallery" style="--ratio: 4 / 3">
+                        <div class="gallery__head">
+                          <h4 class="label">Project images</h4>
+                          <span class="gallery__hint" aria-hidden="true">Scroll <span class="gallery__arrow">↓</span></span>
+                        </div>
+                        <div class="gallery__window" tabindex="0" role="region" aria-label="Bin branding project images, scroll to see more">
+                          <ol class="gallery__strip">
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/bin-branding-1.jpg?v=2" alt="Mockup of the Trash Station: four character signs with speech bubbles above four colour-coded bins" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 01</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">01</span> <strong class="gallery__title">Trash Station Mockup</strong><br><span class="gallery__text">Four character mascots show what goes in each bin.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/bin-branding-2.jpg?v=2" alt="Visual signage showing what goes in each bin: food containers, general waste, water bottles and liquid waste" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 02</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">02</span> <strong class="gallery__title">Visual Signage</strong><br><span class="gallery__text">Photos of everyday items show what belongs in each bin.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/bin-branding-3.jpg?v=2" alt="The university canteen where students eat, the site of the field research" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 03</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">03</span> <strong class="gallery__title">Canteen Site</strong><br><span class="gallery__text">Where student waste habits were observed and the prototype was set up.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/bin-branding-4.jpg?v=2" alt="The finished Trash Station set up with its character signs and four bins" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 04</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">04</span> <strong class="gallery__title">On-Campus Prototype</strong><br><span class="gallery__text">The Trash Station set up for testing on campus.</span></figcaption>
+                              </figure>
+                            </li>
+                            <li class="gallery__item">
+                              <figure>
+                                <div class="gallery__frame">
+                                  <img src="assets/projects/bin-branding-5.jpg?v=2" alt="Trash Station instruction sign: general waste to the yellow bin, food containers to green, plastic bottles to navy, liquid waste to red" loading="lazy" onerror="this.remove()">
+                                  <span class="gallery__empty" aria-hidden="true">Image 05</span>
+                                </div>
+                                <figcaption class="gallery__caption"><span class="gallery__num">05</span> <strong class="gallery__title">Trash Station Instructions</strong><br><span class="gallery__text">A color-coded guide matching each type of waste to its bin.</span></figcaption>
+                              </figure>
+                            </li>
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="entry__notes">
+                        <div>
+                          <h4 class="label">What I did</h4>
+                          <ul>
+                            <li>Initiated the project around difficulties students faced when using existing waste disposal facilities.</li>
+                            <li>Redefined the problem based on research insights, shifting the focus toward making waste separation more convenient and intuitive.</li>
+                            <li>Established three design strategies: Visual Communication, Behavioral Flow, and Engagement &amp; Attention to guide solution development.</li>
+                            <li>Combined team ideas into a Trash Station concept, translating the three strategies into visual signage, a centralized disposal layout, and four character mascots.</li>
+                            <li>Coordinated with faculty representatives and the waste management team to implement the on-campus prototype.</li>
+                            <li>Developed and refined the physical prototype for testing.</li>
+                          </ul>
+                        </div>
+                        <div class="takeaway">
+                          <h4 class="label">What I learned</h4>
+                          <p>Through this project, I learned that influencing behavior starts with understanding people's needs and motivations. I also realized the importance of bringing different perspectives together to create solutions that benefit both users and stakeholders.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Back to top: shown under the open folder (js/main.js scrolls up) -->
+      <button class="to-top" type="button"><span class="to-top__arrow" aria-hidden="true">↑</span> Back to top</button>
+    </section>
+
+    <!-- ============ CONTACT ============
+         A light grey steel drawer unit, seen from above (its look is from
+         the drawer video Sachimat sent). The drawer slides open once, then
+         the contact card drops into it (the movement is in css/styles.css,
+         look for "Contact"). -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="cabinet">
+        <!-- the closed drawer above (where the folders live) -->
+        <div class="cabinet__top" aria-hidden="true">
+          <span class="pull">
+            <svg class="pull__bar" viewBox="0 0 160 50" focusable="false"><use href="#drawer-pull"/></svg>
+          </span>
+        </div>
+
+        <div class="cabinet__slot">
+          <div class="drawer">
+            <div class="drawer__inside">
+
+              <!-- The contact card -->
+              <article class="contact-card">
+                <header class="card-head">
+                  <h2 class="card-brand" id="contact-title" tabindex="-1">Contact Card</h2>
+                </header>
+
+                <!-- EDIT: swap in your original photo (same file name) for a sharper picture -->
+                <figure class="card-photo">
+                  <img src="assets/photo.jpg" alt="Sachimat Chunchai" width="266" height="254">
+                  <svg class="card-clip" viewBox="0 0 30 80" aria-hidden="true" focusable="false"><path d="M20 18V60A7 7 0 0 1 6 60V12A10 10 0 0 1 26 12V58"/></svg>
+                </figure>
+
+                <dl class="card-box card-id">
+                  <div class="field"><dt>Name</dt><dd>Sachimat Chunchai</dd></div>
+                  <div class="field"><dt>Role</dt><dd>British and American Studies (International Program), Thammasat University</dd></div>
+                </dl>
+
+                <!-- EDIT: what you're open to. The circle goes round the one with class="is-picked"
+                     (move that class to circle a different one, or put it on more than one). -->
+                <div class="card-choices">
+                  <p class="card-choices__label">Open to</p>
+                  <ul>
+                    <li class="is-picked">Internships<span class="visually-hidden"> (yes)</span>
+                      <svg class="choice-ring" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 30C4 22 12 9 40 6C70 3 108 6 113 19C118 33 84 40 54 39C28 38 8 33 6 24C4 15 22 9 34 8"/></svg>
+                    </li>
+                    <li>Freelance</li>
+                    <li>Collabs</li>
+                  </ul>
+                </div>
+
+                <!-- EDIT: to add a row (e.g. LinkedIn or a résumé), copy a field, for example:
+                     <div class="field"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/yourname/">in/yourname</a></dd></div> -->
+                <dl class="card-box card-reach">
+                  <div class="field field--link"><dt>Email</dt><dd><a href="mailto:sachimatchtu@gmail.com">sachimatchtu@gmail.com</a><span class="field__go" aria-hidden="true"><span class="go-tap">Tap</span><span class="go-click">Click</span> to email ↗</span></dd></div>
+                  <div class="field field--link"><dt>Phone</dt><dd><a href="tel:+66957763457">+66 95 776 3457</a><span class="field__go" aria-hidden="true"><span class="go-tap">Tap</span><span class="go-click">Click</span> to call ↗</span></dd></div>
+                  <div class="field field--link"><dt>Instagram</dt><dd><a href="https://www.instagram.com/ppinkyy.s/">@ppinkyy.s</a><span class="field__go" aria-hidden="true"><span class="go-tap">Tap</span><span class="go-click">Click</span> to open ↗</span></dd></div>
+                  <div class="field"><dt>Based in</dt><dd>Prawet, Bangkok, Thailand</dd></div>
+                </dl>
+
+                <footer class="card-foot" aria-hidden="true"><span>Form C-01</span><span>2026</span></footer>
+              </article>
+
+            </div>
+            <!-- front of the open drawer, with its handle -->
+            <div class="drawer__front" aria-hidden="true">
+              <span class="pull">
+                <svg class="pull__bar" viewBox="0 0 160 50" focusable="false"><use href="#drawer-pull"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

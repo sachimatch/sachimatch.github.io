@@ -1,0 +1,1653 @@
+/* ==========================================================
+   Folder portfolio
+   Colours, fonts and sizes are all set in :root below.
+   Change them there and the whole site updates.
+   ========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Desk, paper and ink (colours from Sachimat's design) */
+  --desk-top: #FFFFFF;
+  --desk: #E4E4E2;
+  --paper: #FFFEF9;
+  --paper-back: #EAE9D5;
+  --ink: #231F17;
+  --ink-muted: #5C574D;
+  --line: rgba(35, 31, 23, 0.14);
+  --wood: #38261A;   /* walnut desk on the folder page (shows while the photo loads) */
+
+  /* Folder colours. All three folders are cream; a closed tab is a darker beige.
+     To give a folder its own colour, change its line here. */
+  --folder-academic: #F6F5E0;
+  --folder-professional: #F6F5E0;
+  --folder-closed: #E2E1CE;
+
+  /* Welcome and Folder cover screens */
+  --welcome-bg: #E9E4D5;
+  --pill: #F7F5E1;
+  --folder-icon: #3C3334;
+  --cover-bg: #F1EDE6;
+
+  /* Contact screen: a light grey steel drawer unit (after Sachimat's drawer video) */
+  --cabinet-gap: #3F3D39;      /* dark space inside the cabinet, beside the open drawer */
+  --cabinet-gap-low: #6C6861;  /* …a little lighter further down */
+  --steel-side: #D8D5CE;       /* top edges of the cabinet's sides */
+  --steel-lid: #EFEDE8;        /* top of the cabinet */
+  --steel-front-top: #E6E3DC;  /* drawer fronts: light at the top… */
+  --steel-front: #CBC7BF;      /* …darker at the bottom */
+  --steel-rim: #F0EEE9;        /* top edges of the drawer walls */
+  --steel-wall: #DEDBD3;       /* inside faces of the side walls, near the top */
+  --steel-wall-low: #C4BFB5;   /* …and where they meet the floor */
+  --steel-back: #A8A39A;       /* back wall, in the shade of the drawer above */
+  --drawer-floor: #D7D3CA;     /* floor of the drawer, under the card */
+  --card: #FBF7EC;             /* the contact card */
+  --card-line: rgba(38, 34, 27, 0.72);
+
+  /* Paper textures, drawn by the browser (no image files needed) */
+  --paper-fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1800' height='1200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.11' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.33 0 0 0 0 0.28 0 0 0 0 0.19 0 0 0 -0.8 0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.26 0 0 0 0 0.2 0 0 0 0.5 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Type */
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Headlines and subheadlines on every page except the Welcome headline.
+     A bold, tight grotesque close to the font in the design (swap here to change it everywhere). */
+  --font-display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Plain grotesque capitals on the Welcome page */
+  --font-grotesk: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --tab-h: 44px;
+  --radius: 24px;
+  --gutter: 16px;
+  --max: 1120px;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+@media (max-width: 599px) {
+  :root { --tab-h: 40px; --radius: 18px; }
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* White at the top of the page, fading to light grey behind the folder */
+body {
+  margin: 0;
+  background: var(--desk) linear-gradient(var(--desk-top), var(--desk)) top / 100% 96px no-repeat;
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* The page never scrolls sideways. (The sheet under each folder page is tilted
+   half a degree, so on a long page its bottom corner reaches past a phone's edge.) */
+main { overflow-x: clip; }
+
+/* Folder and Contact pages: everything lies on a dark walnut desk.
+   The wood is a real photo ("Walnut Veneer 02" from Poly Haven, CC0 licence),
+   turned so the grain runs top to bottom and toned to a dark walnut.
+   It tiles without seams, so it covers any page length. */
+html[data-screen="folders"] body,
+html[data-screen="contact"] body {
+  background: var(--wood) url("../assets/wood-walnut-small.jpg") center top / 640px auto repeat;
+}
+@media (min-width: 600px) {
+  html[data-screen="folders"] body,
+  html[data-screen="contact"] body {
+    background-image: url("../assets/wood-walnut.jpg");
+    background-size: 1280px auto;
+  }
+}
+/* Soft room light on the desk: slightly warmer at the top, slightly darker
+   towards the edges of the screen. Kept faint so the wood still looks natural. */
+html[data-screen="folders"] body::before,
+html[data-screen="contact"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 222, 180, 0.09), transparent 70%),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(12, 6, 2, 0.32));
+}
+
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+::selection { background: var(--folder-closed); }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+/* Hidden on screen but read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Small uppercase labels, like a label maker */
+.label,
+.file-code {
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================
+   Screens 1 and 2: Welcome and Folder cover
+   (from Sachimat's design)
+   ========================================================== */
+
+/* One screen at a time. The script in <head> and js/main.js pick it.
+   Without JavaScript the screens show one under the other. */
+.js:not([data-screen="welcome"]) .welcome,
+.js:not([data-screen="cover"]) .cover,
+.js:not([data-screen="folders"]) .work,
+.js:not([data-screen="contact"]) .contact,
+.js:not([data-screen="folders"]):not([data-screen="contact"]) .site-head { display: none; }
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(32px, 7.5vh, 64px) var(--gutter);
+  text-align: center;
+}
+
+/* Welcome */
+.welcome {
+  background-color: var(--welcome-bg);
+  background-image: var(--paper-fibres), var(--paper-grain);
+  background-size: cover, auto;
+  background-position: center;
+}
+
+/* Shortcut bar (top left): only after the folders have been opened once this visit.
+   It reuses the pill bar's look; see the <nav class="welcome-nav"> in index.html. */
+.welcome { position: relative; }
+.welcome-nav { display: none; }
+.has-opened-folders .welcome-nav {
+  display: block;
+  position: absolute;
+  top: clamp(24px, 4vw, 40px);
+  left: var(--gutter);
+  text-align: left;
+}
+/* Leave room for the bar so it never sits on top of the title */
+.has-opened-folders .welcome {
+  padding-top: calc(clamp(24px, 4vw, 40px) + 60px + 12px);
+}
+
+/* The title: big, bold, tightly spaced capitals */
+.welcome__title {
+  font: 700 clamp(1.75rem, 9.2vw, 3rem)/0.82 var(--font-sans);
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.welcome__title span { display: block; }
+.welcome__title:focus { outline: none; }
+.cover:focus { outline: none; }
+
+/* The note under the photo sits on a larger, pale copy of itself */
+/* Small, plain capitals: the note under the photo (and the button) */
+.welcome__echo {
+  font-family: var(--font-grotesk);
+  text-transform: uppercase;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(22px, 4.5vh, 40px);
+  --note: clamp(0.875rem, 3.8vw, 1.0625rem);
+}
+.welcome__echo > * { grid-area: 1 / 1; margin: 0; }
+.welcome__note {
+  position: relative;
+  font-size: var(--note);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.welcome__ghost {
+  font-size: min(calc(var(--note) * 1.6), 6.6vw);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  color: rgba(118, 128, 146, 0.24);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* An ID-card photo: small, upright, black and white, with a thin edge */
+.id-photo {
+  width: clamp(132px, 38vw, 164px);
+  margin: clamp(32px, 8vh, 72px) 0 clamp(30px, 6.5vh, 58px);
+  border: 1px solid rgba(35, 31, 23, 0.55);
+  box-shadow: 0 1px 2px rgba(35, 31, 23, 0.18), 0 6px 14px -8px rgba(35, 31, 23, 0.35);
+  background: #d8d6d0;
+}
+.id-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 8;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.12) brightness(1.04);
+}
+
+/* "Tap to explore" button */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(291px, 78vw);
+  min-height: clamp(56px, 9vh, 71px);
+  padding: 0 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--ink);
+  font: 500 clamp(1rem, 4.4vw, 1.125rem)/1 var(--font-grotesk);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.pill:hover { background: var(--folder-closed); transform: translateY(-2px); }
+.pill:active { transform: none; }
+.pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 999px; }
+
+/* ---------- Folder cover ----------
+   Everything inside the folder is sized in cqw (1cqw = 1% of the folder's
+   width), so the whole drawing scales together, like an image. */
+.cover {
+  overflow-x: clip;
+  background-color: var(--cover-bg);
+  background-image: var(--paper-grain);
+}
+
+.cover-folder {
+  /* as wide as fits: the folder, the room above it for the materials and the hint below */
+  --w: min(820px, 92vw, max(300px, calc((100vh - 196px) * 1.16)));
+  --w: min(820px, 92vw, max(300px, calc((100svh - 196px) * 1.16)));
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  display: block;
+  width: var(--w);
+  aspect-ratio: 1068 / 810;
+  margin-top: calc(var(--w) * 0.1);   /* room for the materials to come out */
+  container-type: inline-size;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cover-folder:focus-visible { outline-offset: 10px; border-radius: 16px; }
+
+/* The folder is Sachimat's fur folder picture in two layers. Each layer is a
+   JPEG with a soft-edged mask (PNG), so the fur keeps its fuzzy outline on
+   any background while the files stay small. */
+.cover-folder__back,
+.cover-folder__front {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+/* Back of the folder, with the tab and the tan folder inside */
+.cover-folder__back {
+  top: 0;
+  z-index: 1;
+  -webkit-mask-image: url("../assets/fur-folder-back-mask.png");
+  mask-image: url("../assets/fur-folder-back-mask.png");
+}
+
+/* The materials, tucked inside */
+.materials { position: absolute; inset: 0; z-index: 3; }
+
+.material {
+  position: absolute;
+  display: block;
+  box-shadow: 0 0.3cqw 0.9cqw rgba(40, 32, 22, 0.2);
+  transform: rotate(var(--rest));
+  transition: transform 0.6s var(--ease-out) var(--delay, 0s);
+}
+
+/* Where each one rests (--rest) and where it comes out to (--out) */
+.material--photo {
+  left: 30%; top: 24%; width: 20%; height: 50%;
+  --rest: -5deg;
+  --out: translate(-1cqw, -25cqw) rotate(-8deg);
+  padding: 0.7cqw;
+  background: #FDFCF9;
+}
+.material--swatch {
+  left: 49%; top: 23%; width: 19%; height: 43.5%;
+  --rest: 3deg;
+  --out: translate(0.5cqw, -27cqw) rotate(-2deg);
+  --delay: 0.05s;
+}
+.material--moodboard {
+  left: 64%; top: 25%; width: 27%; height: 47.5%;
+  --rest: 4deg;
+  --out: translate(2.5cqw, -17cqw) rotate(8deg);
+  --delay: 0.1s;
+}
+.material--sheet {
+  left: 68%; top: 27%; width: 24%; height: 43%;
+  --rest: 9deg;
+  --out: translate(4cqw, -11cqw) rotate(14deg);
+  --delay: 0.15s;
+  background:
+    repeating-linear-gradient(transparent 0 1.8cqw, rgba(35, 31, 23, 0.09) 1.8cqw calc(1.8cqw + 1px))
+    #ECE7DD;
+}
+
+/* Pointing at the folder (hover), keyboard focus, or the first tap on a touch
+   screen (.is-open, added by js/main.js): the materials come out and the
+   front tips open */
+/* The folder starts shut. The materials come out once the mouse moves over
+   it (.is-hover, added by js/main.js, so a cursor that is merely resting
+   there when the page appears does not open it), or with keyboard Tab. */
+/* On a touch screen there is no pointing, so the folder is shown open
+   from the start (the picture with the papers out); one tap opens it. */
+@media (hover: none) { .cover-folder .material { transform: var(--out); } }
+html:not(.js) .cover-folder:hover .material,
+.cover-folder.is-hover .material,
+.cover-folder:focus-visible .material,
+.cover-folder.is-open .material { transform: var(--out); }
+
+/* Photo */
+.photo__image {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: #D9D6D2 url("../assets/photo-folder.jpg") 50% 0 / cover no-repeat;   /* your folder photo, used only here */
+}
+.photo__card {
+  position: absolute;
+  left: 9%;
+  right: 12%;
+  bottom: 21%;
+  padding: 0.8cqw 1cqw;
+  background: #F3EEE3;
+  box-shadow: 0 0.2cqw 0.5cqw rgba(35, 31, 23, 0.25);
+  transform: rotate(-6deg);
+  font: 700 1.5cqw/1 var(--font-sans);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.photo__card small {
+  display: block;
+  margin-top: 0.5cqw;
+  font: 400 0.9cqw/1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+/* Colour swatch card */
+.material--swatch {
+  display: flex;
+  flex-direction: column;
+  padding: 1cqw;
+  background: #FFFEFA;
+  text-align: left;
+}
+.swatch__colour { flex: 0 0 58%; background: #DCD4C6; }
+.swatch__name { margin-top: 0.9cqw; font: 700 1.9cqw/1 var(--font-sans); letter-spacing: -0.02em; }
+.swatch__info { margin-top: 0.5cqw; font: 400 1cqw/1.4 var(--font-mono); color: var(--ink-muted); }
+.paperclip {
+  position: absolute;
+  top: -3.2cqw;
+  right: 18%;
+  width: 2.2cqw;
+  height: 6cqw;
+  transform: rotate(8deg);
+}
+
+/* Moodboard sheet */
+.material--moodboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr 1fr auto;
+  gap: 0.9cqw;
+  padding: 1.4cqw;
+  background: #FBF9F4;
+  text-align: left;
+}
+.moodboard__logo {
+  grid-column: 1 / -1;
+  font: italic 400 2.6cqw/1 var(--font-serif);
+}
+.moodboard__photo {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  background:
+    radial-gradient(circle at 35% 32%, #F1EADD 0 17%, transparent 18%),
+    linear-gradient(160deg, #B9AD9B, #7B6E5E);
+}
+.moodboard__box {
+  border: 1px solid rgba(35, 31, 23, 0.3);
+  background:
+    linear-gradient(rgba(35, 31, 23, 0.22) 0 0) 14% 25% / 70% 8% no-repeat,
+    linear-gradient(rgba(35, 31, 23, 0.22) 0 0) 14% 50% / 50% 8% no-repeat,
+    linear-gradient(rgba(35, 31, 23, 0.22) 0 0) 14% 75% / 60% 8% no-repeat;
+}
+.moodboard__box--b {
+  background:
+    linear-gradient(var(--ink) 0 0) 50% 50% / 56% 30% no-repeat;
+  border-radius: 0.4cqw;
+}
+.moodboard__swatches { grid-column: 1 / -1; display: flex; gap: 0.6cqw; }
+.moodboard__swatches span {
+  width: 2.6cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(35, 31, 23, 0.2);
+}
+.moodboard__swatches span:nth-child(1) { background: var(--folder-academic); }
+.moodboard__swatches span:nth-child(2) { background: var(--folder-closed); }
+.moodboard__swatches span:nth-child(3) { background: #BBB1A4; }
+.moodboard__swatches span:nth-child(4) { background: var(--ink); }
+.binder-clip {
+  position: absolute;
+  top: -2.6cqw;
+  right: 14%;
+  width: 4.6cqw;
+  height: auto;
+}
+
+/* Front of the folder: the fur pocket. The shadows sit on the wrapper, so the
+   mask on the picture doesn't cut them off: one under the folder, and a soft
+   one above its edge, falling on the materials. */
+.cover-folder__pocket {
+  --open: translateY(0.9cqw);   /* the front sags a little, opening the pocket */
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  transform-origin: 50% 98%;
+  transition: transform 0.6s var(--ease-out);
+  filter:
+    drop-shadow(0 1.4cqw 1.8cqw rgba(60, 40, 22, 0.3))
+    drop-shadow(0 -0.3cqw 0.7cqw rgba(45, 28, 12, 0.28));
+}
+@media (hover: none) { .cover-folder .cover-folder__pocket { transform: var(--open); } }
+html:not(.js) .cover-folder:hover .cover-folder__pocket,
+.cover-folder.is-hover .cover-folder__pocket,
+.cover-folder:focus-visible .cover-folder__pocket,
+.cover-folder.is-open .cover-folder__pocket { transform: var(--open); }
+
+.cover-folder__front {
+  top: 16.05%;
+  -webkit-mask-image: url("../assets/fur-folder-front-mask.png");
+  mask-image: url("../assets/fur-folder-front-mask.png");
+}
+
+/* Hint under the folder ("Tap" on touch screens, "Click" with a mouse;
+   one tap or click opens the folder) */
+.cover-hint {
+  margin-top: clamp(18px, 3.5vh, 32px);
+  color: var(--ink-muted);
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* For people who ask for less motion: the materials still come out when
+   pointed at, but they jump straight there instead of sliding */
+@media (prefers-reduced-motion: reduce) {
+  .material,
+  .cover-folder__pocket { transition: none; }
+}
+
+/* Each screen eases in when it opens */
+@media (prefers-reduced-motion: no-preference) {
+  .js .welcome > *,
+  .js .cover-folder { animation: screen-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .js .welcome > :nth-child(2) { animation-delay: 0.08s; }
+  .js .welcome > :nth-child(3) { animation-delay: 0.16s; }
+  .js .welcome > :nth-child(4) { animation-delay: 0.24s; }
+  .js .work,
+  .js .site-head { animation: fade-in 0.35s ease both; }
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ==========================================================
+   Folders
+   The tab shoulders are the exact curves from the Figma shape
+   (assets/folder-shape.svg), used here as CSS masks.
+   ========================================================== */
+
+.site-head { padding-top: clamp(24px, 4vw, 40px); }
+.work { padding-bottom: clamp(56px, 8vw, 96px); }
+
+/* "Back to top" under the open folder: same pill look as the menu */
+.to-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: clamp(24px, 4vw, 36px) auto 0;
+  padding: 12px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22), 0 8px 18px rgba(0, 0, 0, 0.18);
+  color: var(--ink);
+  font: 500 0.9375rem/1 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.to-top:hover { background: var(--folder-closed); }
+.to-top:active { transform: translateY(1px); }
+.to-top:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+html:not(.js) .to-top { display: none; }
+@media (max-width: 599px) {
+  .to-top { padding: 10px 18px; font-size: 0.8125rem; }
+}
+
+/* Site menu: a pill bar above the folders and the contact drawer (from Sachimat's design) */
+.site-nav {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.site-nav__list {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.site-nav__item {
+  position: relative;
+  z-index: 1;   /* words sit above the sliding pill */
+  display: block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: var(--ink);
+  font: 500 0.9375rem/1 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.3s ease 0.1s;
+}
+a.site-nav__item:not([aria-current]):hover { background: var(--folder-closed); }
+.site-nav__item[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+/* Once js/main.js has placed it, the black comes from one pill that slides
+   between items (until then the item's own black background shows) */
+.site-nav__pill { display: none; }
+.site-nav.has-pill .site-nav__pill {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 0);
+  height: var(--h, 0);
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition:
+    transform 0.42s cubic-bezier(0.65, 0, 0.25, 1),
+    width 0.42s cubic-bezier(0.65, 0, 0.25, 1);
+  pointer-events: none;
+}
+.site-nav.has-pill .site-nav__item[aria-current="page"] { background: transparent; }
+.site-nav.is-instant .site-nav__pill,
+.site-nav.is-instant .site-nav__item { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__pill,
+  .site-nav__item { transition: none; }
+}
+.site-nav__item:focus-visible { outline-offset: 2px; border-radius: 999px; }
+/* Not built yet: greyed out and not clickable */
+.site-nav__item.is-soon { color: var(--ink-muted); cursor: default; }
+
+@media (max-width: 599px) {
+  .site-nav__item { padding: 9px 12px; font-size: 0.8125rem; }
+}
+
+.folders {
+  position: relative;
+  scroll-margin-top: 24px;
+  /* a close contact shadow plus a soft one, so the folder rests on the wood */
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28)) drop-shadow(2px 16px 28px rgba(0, 0, 0, 0.32));
+}
+
+/* Folder colours: each tab and panel can have its own (set in :root) */
+.is-academic     { --folder: var(--folder-academic); }
+.is-professional { --folder: var(--folder-professional); }
+
+/* Row of tabs */
+.tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding-inline: var(--radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+/* Fade at the edge when there are more tabs to scroll to */
+.tabs[data-overflow="right"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+.tabs[data-overflow="left"] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+.tabs[data-overflow="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+
+/* One tab = left shoulder + label body + right shoulder */
+.tab {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: var(--tab-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* tabs behind the open folder sit a little lower */
+  transform: translateY(7px);
+  transition: transform 0.2s ease;
+}
+
+/* Closed tabs are a darker beige */
+.tab:not([aria-selected="true"]) { --folder: var(--folder-closed); }
+
+/* Tabs overlap like real folders in a stack */
+.tab + .tab { margin-left: calc(var(--tab-h) * -0.8); }
+
+.tab::before,
+.tab::after {
+  content: "";
+  flex: none;
+  height: 100%;
+  background: var(--folder);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+
+/* Left shoulder: path from Figma, x 126.3 → 185.1 */
+.tab::before {
+  width: calc(var(--tab-h) * 58.822 / 43);
+  margin-right: -1px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58.822 43'%3E%3Cpath d='M0 43C13.025 43 24.973 35.767 31.011 24.227L36.671 13.409C40.985 5.166 49.519 0 58.822 0V43Z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58.822 43'%3E%3Cpath d='M0 43C13.025 43 24.973 35.767 31.011 24.227L36.671 13.409C40.985 5.166 49.519 0 58.822 0V43Z'/%3E%3C/svg%3E");
+}
+
+/* Right shoulder: path from Figma, x 412.0 → 473.3 */
+.tab::after {
+  width: calc(var(--tab-h) * 61.299 / 43);
+  margin-left: -1px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61.299 43'%3E%3Cpath d='M0 0C8.171 0 15.827 3.994 20.503 10.695L32.594 28.026C39.14 37.409 49.858 43 61.299 43H0Z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61.299 43'%3E%3Cpath d='M0 0C8.171 0 15.827 3.994 20.503 10.695L32.594 28.026C39.14 37.409 49.858 43 61.299 43H0Z'/%3E%3C/svg%3E");
+}
+
+.tab__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 2px;
+  background: var(--folder);
+}
+
+/* White sticker label on the tab */
+.tab__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 10px 6px;
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(36, 33, 28, 0.08);
+  font: 500 0.8125rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tab__num { color: var(--ink-muted); }
+
+.tab:hover { transform: translateY(3px); }
+
+.tab[aria-selected="true"] {
+  z-index: 2;
+  transform: none;
+  cursor: default;
+}
+
+.tab:focus-visible { outline: none; }
+.tab:focus-visible .tab__label {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 599px) {
+  .tab__label { gap: 6px; padding: 6px 8px 5px; font-size: 0.75rem; }
+  /* Shorter labels on phones ("Academic" instead of "Academic Projects").
+     Screen readers still read the full name. */
+  .tab__more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Phones: three tabs side by side are wider than the screen, so the folders
+     sit in a stack instead. Each folder behind peeks out one step higher, so
+     every tab shows at once: 01 on the left, 02 in the middle, 03 on the right.
+     js/main.js puts the open folder at the front (data-depth="0"). */
+  .tabs {
+    --step: 28px;
+    display: grid;
+    height: calc(var(--tab-h) + 2 * var(--step));
+    overflow: visible;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .tab,
+  .tab + .tab {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin-left: 0;
+  }
+  .tab:nth-child(1) { justify-self: start; }
+  .tab:nth-child(2) { justify-self: center; }
+  .tab:nth-child(3) { justify-self: end; }
+  .tab[data-depth="0"] { z-index: 5; transform: none; }
+  .tab[data-depth="1"] { z-index: 3; transform: translateY(calc(var(--step) * -1)); }
+  .tab[data-depth="2"] { z-index: 1; transform: translateY(calc(var(--step) * -2)); }
+
+  /* The top edge of the folder behind the open one */
+  .tabs::before,
+  .tabs::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--folder-closed);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 -1px 3px rgba(35, 31, 23, 0.1);
+  }
+  .tabs::before { display: none; }   /* only one folder sits behind the open one */
+  .tabs::after { top: calc(var(--tab-h) + var(--step)); z-index: 2; }
+}
+
+/* The folder itself */
+.panel {
+  position: relative;
+  z-index: 2;
+  margin-top: -2px;
+  padding: clamp(10px, 2.4vw, 28px);
+  background: var(--folder);
+  border-radius: var(--radius);
+  /* links like #personal open the page at the very top, so the menu
+     and the tabs above the folder stay in view */
+  scroll-margin-top: 100vh;
+}
+.panel:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: var(--radius); }
+
+/* Without JavaScript: show every folder one after another */
+html:not(.js) .tabs { display: none; }
+html:not(.js) .panel + .panel { margin-top: 32px; }
+
+/* Paper inside the folder, with a second sheet peeking out behind */
+.paper { position: relative; }
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper-back);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(36, 33, 28, 0.1);
+  transform: translate(5px, 7px) rotate(0.5deg);
+}
+
+.sheet {
+  position: relative;
+  padding: clamp(22px, 4.5vw, 56px);
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(36, 33, 28, 0.1), 0 0 0 1px rgba(36, 33, 28, 0.04);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .paper { animation: paper-in 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+@keyframes paper-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Sheet content ---------- */
+
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.sheet-head h2 {
+  filter: url(#rough-edge);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.sheet-intro {
+  max-width: 62ch;
+  margin-bottom: 36px;
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.label { margin-bottom: 12px; }
+
+/* Project entries (used in all three folders) */
+.entries { margin: 0; padding: 0; list-style: none; }
+
+.entry {
+  display: grid;
+  gap: 14px;
+  padding-block: 32px;
+  border-top: 1px dashed var(--line);
+}
+.entry:first-child { padding-top: 0; border-top: 0; }
+.entry:last-child { padding-bottom: 0; }
+
+@media (min-width: 860px) {
+  .entry { grid-template-columns: 11rem minmax(0, 1fr); gap: 40px; }
+}
+
+.entry__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+@media (min-width: 860px) {
+  .entry__meta { flex-direction: column; align-items: flex-start; padding-top: 6px; }
+}
+
+.tag {
+  padding: 6px 8px 5px;
+  border-radius: 4px;
+  background: var(--folder);
+  background: color-mix(in srgb, var(--folder) 70%, var(--paper));
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.entry__date { font: 400 0.8125rem/1.3 var(--font-mono); color: var(--ink-muted); }
+
+.entry h3 {
+  filter: url(#rough-edge);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.entry__role { margin-top: 4px; color: var(--ink-muted); }
+
+/* ---------- Project image strip ----------
+   Pictures stacked edge to edge down the middle, with a numbered description
+   beside each one, inside a window you scroll through. Each photo shows whole
+   at its own shape; an empty slot shows a placeholder sized by --ratio on
+   .gallery (set in the HTML). */
+.gallery {
+  margin-top: 24px;
+  container-type: inline-size;
+}
+.gallery__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.gallery__hint {
+  font: 500 0.75rem/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.gallery__arrow { display: inline-block; }
+
+.gallery__window {
+  max-height: min(560px, 72vh);
+  overflow-y: auto;
+  padding-block: 28px 56px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(35, 31, 23, 0.25) transparent;
+  /* the strip fades out at the top and bottom edges, so it reads as "more this way" */
+  -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 56px), transparent);
+}
+.gallery__window:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+
+.gallery__strip { margin: 0; padding: 0; list-style: none; }
+
+/* Looping strip (set up in js/main.js): it never ends, so no space at the ends
+   and no scrollbar (its handle would jump back at every loop). The pictures
+   always touch: a description doesn't make its row taller, and every picture
+   is sized and moved by the script through --s (size) and --ty (shift). */
+.gallery--loop .gallery__window {
+  position: relative;
+  padding-block: 0;
+  scrollbar-width: none;
+}
+.gallery--loop .gallery__window::-webkit-scrollbar { display: none; }
+.gallery--loop .gallery__item figure { position: relative; }
+.gallery--loop .gallery__window { overflow-x: hidden; }
+.gallery--loop .gallery__frame {
+  /* widths shrink a touch, so even the widest picture fits when it's
+     enlarged in the middle (1.08 = the largest size in js/main.js) */
+  width: calc(var(--w, 100%) / 1.08);
+  transform: translateY(var(--ty, 0px)) scale(var(--s, 1));
+  transform-origin: 50% 0;
+}
+.gallery--loop .gallery__caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9.5rem;
+  transform: translateY(var(--ty, 0px));
+  opacity: var(--o, 1);
+}
+.gallery__now { display: none; }
+
+.gallery__item figure {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 0;
+}
+
+.gallery__frame {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  justify-self: center;
+  position: relative;
+  width: var(--w, 100%);
+  aspect-ratio: var(--ratio, 4 / 3);
+  overflow: hidden;
+  background: var(--folder);
+}
+.gallery__item:nth-child(even) .gallery__frame { background: var(--folder-closed); }
+/* looping strip: shades set per picture by js/main.js */
+.gallery__item[data-tone="light"] .gallery__frame { background: var(--folder); }
+.gallery__item[data-tone="dark"] .gallery__frame { background: var(--folder-closed); }
+.gallery__item[data-tone="deep"] .gallery__frame { background: color-mix(in srgb, var(--folder-closed) 90%, var(--ink)); }
+/* The photo covers its frame. js/main.js gives the frame the photo's own
+   shape once it loads, so nothing is cut off. */
+.gallery__frame img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* without the script, a photo simply shows at its own shape */
+html:not(.js) .gallery__frame:has(img) { aspect-ratio: auto; }
+html:not(.js) .gallery__frame img { position: relative; height: auto; }
+.gallery__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* the description, level with the top of its picture */
+.gallery__caption {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+/* a description can start with a bold title; a <br> puts the text on the line below */
+.gallery__title { font-weight: 600; color: var(--ink); }
+.gallery__num {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+@container (max-width: 480px) {
+  .gallery__item figure { grid-template-columns: 34% minmax(0, 1fr); column-gap: 12px; }
+  .gallery__caption { font-size: 0.75rem; }
+
+  /* phones: the pictures use the full width and the middle picture's
+     description shows under the strip instead of beside each one */
+  .gallery--loop .gallery__item figure { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .gallery--loop .gallery__frame { grid-column: 1; }
+  .gallery--loop .gallery__caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .gallery--loop .gallery__now {
+    display: block;
+    min-height: 2.9em;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .gallery__now .gallery__num { display: inline; margin: 0 4px 0 0; }
+  /* room for a title line plus two lines of text, so the page doesn't jump
+     when the description changes (js/main.js adds the class) */
+  .gallery--loop.gallery--titled .gallery__now { min-height: 4.35em; }
+}
+/* On phones the window is a little shorter, so there's always page around it
+   to swipe on (a swipe that starts on the strip scrolls the strip). */
+@media (max-width: 599px) {
+  .gallery__window { max-height: min(440px, 60vh); }
+}
+
+/* The "Scroll" hint bobs gently. (Bigger-in-the-middle sizing: js/main.js.) */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery__arrow { animation: hint-bob 1.6s ease-in-out infinite; }
+}
+
+@keyframes hint-bob {
+  0%, 100% { transform: none; }
+  50%      { transform: translateY(3px); }
+}
+
+/* ---------- Project image board ----------
+   Same-size frames with square corners in two columns, the right column
+   half a frame lower (like a Pinterest board), inside a window you scroll
+   through. js/main.js makes it loop (copies before and after, jumping back
+   by whole sets), like the picture strips. Every frame has the shape set by
+   --ratio on .pins (in the HTML); a photo fills its frame. */
+.pins { container-type: inline-size; }
+
+.pins__window {
+  position: relative;   /* the loop measures the frames from here */
+  max-height: min(560px, 72vh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(35, 31, 23, 0.25) transparent;
+  /* the board fades out at the top and bottom edges, so it reads as "more this way" */
+  -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 56px), transparent);
+}
+.pins__window:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+/* looping: no scrollbar (its handle would jump back at every loop) */
+.pins--loop .pins__window { scrollbar-width: none; }
+.pins--loop .pins__window::-webkit-scrollbar { display: none; }
+/* phones: a shorter window, so there's always page around it to swipe on */
+@media (max-width: 599px) {
+  .pins__window { max-height: min(440px, 60vh); }
+}
+
+.pins__grid {
+  --gap: clamp(10px, 3.5cqw, 16px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each picture takes two half-rows: odd ones on the left, even ones on the
+   right, starting one half-row down, so the right column is staggered. */
+.pin { grid-row-end: span 2; }
+.pin:nth-child(odd) { grid-column: 1; }
+.pin:nth-child(even) { grid-column: 2; }
+.pin:nth-child(2) { grid-row-start: 2; }
+
+.pin__frame {
+  position: relative;
+  aspect-ratio: var(--ratio, 4 / 5);
+  overflow: hidden;
+  background: var(--folder);
+}
+/* shades for empty frames, set per picture by js/main.js (copies keep theirs) */
+.pin[data-tone="dark"] .pin__frame { background: var(--folder-closed); }
+.pin[data-tone="deep"] .pin__frame { background: color-mix(in srgb, var(--folder-closed) 90%, var(--ink)); }
+.pin__frame img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pin__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font: 500 0.6875rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Optional short summary above the two columns */
+.entry__overview { max-width: 68ch; margin-top: 20px; text-wrap: pretty; }
+
+.entry__cols { display: grid; gap: 24px; margin-top: 20px; }
+
+@media (min-width: 640px) {
+  .entry__cols { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+
+.entry__cols ul,
+.entry__notes ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+.entry__cols li + li,
+.entry__notes li + li { margin-top: 0.35em; }
+
+.takeaway {
+  padding-left: 16px;
+  border-left: 3px solid var(--folder);
+}
+/* Entry with pictures: overview first, then the picture strip on the left
+   and "What I did" + "What I learned" stacked on the right. The two sides
+   sit side by side once the entry is wide enough, otherwise they stack. */
+.entry__body { container-type: inline-size; }
+
+.entry__split { display: grid; gap: 28px; margin-top: 24px; }
+.entry__split .gallery { margin-top: 0; }
+
+.entry__notes { display: grid; gap: 28px; align-content: start; }
+
+@container (min-width: 620px) {
+  .entry__split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+/* ==========================================================
+   Contact
+   A light grey steel drawer unit on the desk, seen from above (after the
+   drawer video Sachimat sent). From top to bottom: the top of the cabinet
+   and the closed drawer, then the open drawer (walls and floor, with the
+   contact card inside) and its front with a wire handle. The cabinet's
+   sides frame the open drawer, with the dark inside of the cabinet
+   showing between them.
+   ========================================================== */
+
+.contact {
+  padding-bottom: clamp(48px, 8vw, 96px);
+  /* the photo slides in from past the right edge on phones; never let that widen the page */
+  overflow-x: clip;
+  /* the address #contact opens the page at the very top, so the menu stays in view */
+  scroll-margin-top: 100vh;
+}
+
+.cabinet {
+  --frame: 9px;     /* the cabinet's sides, beside the open drawer */
+  --edge: 3px;      /* …of which this much is the light top edge */
+  --side: 5px;      /* the drawer box is this much narrower than its front, each side */
+  --rim: 4px;       /* top edges of the drawer walls */
+  --wall: 9px;      /* inside faces of the walls, seen from above */
+  --inset: 12px;    /* floor showing around the card */
+  --gap: 10px;      /* dark gap between the closed drawer and the open one */
+  --lid: 7px;       /* top of the cabinet, seen from above */
+  --top-h: 70px;    /* top of the cabinet plus the closed drawer */
+  --front-h: 72px;  /* height of the open drawer's front */
+  position: relative;
+  width: min(100%, 700px);
+  margin-inline: auto;
+  /* the whole cabinet casts a soft shadow on the desk */
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+}
+@media (min-width: 600px) {
+  .cabinet {
+    --frame: 15px; --edge: 5px; --side: 10px; --rim: 6px; --wall: 14px; --inset: 20px;
+    --gap: 14px; --lid: 10px; --top-h: 84px; --front-h: 88px;
+    width: min(100% - 2 * var(--gutter), 700px);
+  }
+}
+
+/* The top of the cabinet and the closed drawer */
+.cabinet__top {
+  position: relative;
+  z-index: 2;   /* the open drawer slides out from under it */
+  display: grid;
+  place-items: center;
+  height: var(--top-h);
+  padding-top: var(--lid);
+  background: linear-gradient(
+    var(--steel-lid) 0 var(--lid),
+    rgba(0, 0, 0, 0.16) var(--lid) calc(var(--lid) + 1px),
+    var(--steel-front-top) calc(var(--lid) + 1px),
+    var(--steel-front));
+  border-radius: 7px 7px 3px 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 3px 4px rgba(0, 0, 0, 0.32);
+}
+
+/* Hides the open drawer while it is pushed in under the closed one
+   (only the top edge is cut, so its shadow still shows) */
+.cabinet__slot {
+  position: relative;
+  z-index: 1;
+  clip-path: inset(0 -60px -100px -60px);
+}
+
+.drawer {
+  position: relative;
+  margin-inline: var(--frame);
+  padding-top: var(--gap);
+}
+/* The cabinet's sides and the dark space inside it, around the open drawer */
+.drawer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--frame)) 0;
+  border-radius: 0 0 7px 7px;
+  background:
+    linear-gradient(90deg,
+      var(--steel-side) 0 var(--edge), rgba(0, 0, 0, 0.25) var(--edge) calc(var(--edge) + 1px), transparent calc(var(--edge) + 1px)
+      calc(100% - var(--edge) - 1px), rgba(0, 0, 0, 0.25) calc(100% - var(--edge) - 1px) calc(100% - var(--edge)), var(--steel-side) calc(100% - var(--edge))),
+    linear-gradient(var(--cabinet-gap), var(--cabinet-gap-low));
+}
+
+/* Walls and floor. The card lies on the floor. */
+.drawer__inside {
+  container-type: inline-size;   /* the card sizes itself to the drawer */
+  margin-inline: var(--side);
+  padding: calc(var(--wall) * 1.6 + var(--inset)) calc(var(--wall) + var(--inset)) calc(var(--inset) + 8px);
+  border: var(--rim) solid var(--steel-rim);
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background:
+    /* back wall, in the shade of the drawer above */
+    linear-gradient(var(--steel-back), var(--steel-wall-low)) top / 100% calc(var(--wall) * 1.6) no-repeat,
+    /* left and right walls */
+    linear-gradient(90deg, var(--steel-wall), var(--steel-wall-low)) left / var(--wall) 100% no-repeat,
+    linear-gradient(270deg, var(--steel-wall), var(--steel-wall-low)) right / var(--wall) 100% no-repeat,
+    var(--drawer-floor);
+  /* shadow cast by the back wall onto the floor */
+  box-shadow: inset 0 calc(var(--wall) * 1.6 + 14px) 16px -14px rgba(0, 0, 0, 0.26);
+}
+
+/* Front of the open drawer, with its handle */
+.drawer__front {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--front-h);
+  background: linear-gradient(
+    var(--steel-rim) 0 var(--rim),
+    rgba(0, 0, 0, 0.16) var(--rim) calc(var(--rim) + 1px),
+    var(--steel-front-top) calc(var(--rim) + 1px),
+    var(--steel-front));
+  border-radius: 3px 3px 7px 7px;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Wire handle: a round steel bar on two small mounts */
+.pull { display: grid; justify-items: center; }
+.pull__bar {
+  display: block;
+  width: clamp(100px, 17vw, 150px);
+  height: auto;
+  margin-top: 4px;
+  overflow: visible;
+  /* the bar stands out from the front, so it casts a shadow below it */
+  filter: drop-shadow(0 7px 3px rgba(0, 0, 0, 0.26));
+}
+@media (max-width: 599px) {
+  .cabinet__top .pull__bar { width: 92px; }
+}
+
+/* ---------- The contact card (after the "Meet the team" card Sachimat liked) ---------- */
+
+.contact-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(120px, 31%, 190px);
+  grid-template-areas:
+    "head    photo"
+    "id      photo"
+    "choices choices"
+    "reach   reach"
+    "foot    foot";
+  column-gap: clamp(14px, 4cqw, 28px);
+  padding: clamp(18px, 4.5cqw, 28px) clamp(14px, 5cqw, 30px) clamp(12px, 3cqw, 16px);
+  background: var(--paper-grain), var(--card);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.12), 0 14px 24px -8px rgba(0, 0, 0, 0.28);
+  transform: rotate(-0.5deg);
+}
+
+.card-head { grid-area: head; }
+.card-brand {
+  margin-bottom: clamp(14px, 3cqw, 18px);
+  filter: url(#rough-edge);
+  font: 800 clamp(1.9rem, 8.5cqw, 2.75rem)/0.85 var(--font-display);
+  letter-spacing: -0.06em;
+}
+
+/* Polaroid, held on with a paperclip */
+.card-photo {
+  grid-area: photo;
+  align-self: start;
+  position: relative;
+  margin-top: 2px;
+  padding: 7px 7px 26px;
+  background: #F3F1EB;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 8px 14px -6px rgba(0, 0, 0, 0.3);
+  transform: rotate(2.5deg);
+}
+.card-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.7;
+  object-fit: cover;
+}
+.card-clip {
+  position: absolute;
+  top: -24px;
+  right: 16%;
+  width: 17px;
+  height: 54px;
+  overflow: visible;
+  fill: none;
+  stroke: url(#clip-shine);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(1px 2px 1.5px rgba(0, 0, 0, 0.35));
+  transform: rotate(5deg);
+}
+
+/* Boxes with a small label in the corner and handwriting in them */
+.card-box { margin: 0; border: 1px solid var(--card-line); }
+.card-id { grid-area: id; align-self: end; }
+.card-reach { grid-area: reach; }
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(42px, 8cqw, 46px);
+  padding: 15px 10px 3px;
+}
+.field + .field { border-top: 1px solid var(--card-line); }
+.field dt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 5px 2px;
+  border-right: 1px solid var(--card-line);
+  border-bottom: 1px solid var(--card-line);
+  font: 500 0.5625rem/1 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.field dd {
+  margin: 0;
+  font: 400 clamp(0.8rem, 3.2cqw, 1rem)/1.3 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.field dd a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.field dd a:hover { text-decoration-thickness: 2px; }
+
+/* Email, phone and Instagram: a dark tag in the top-right corner says the box
+   can be clicked ("Tap" on touch screens, "Click" with a mouse), and the
+   whole box works as the link (the link is stretched over the box's padding) */
+.field--link dd {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  margin: -15px -10px -3px;
+}
+.field--link dd a {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  padding: 15px 10px 3px;
+}
+.field--link a:focus-visible { outline: none; }
+.field--link:focus-within { outline: 2px solid var(--ink); outline-offset: -2px; }
+.field--link:hover { background: rgba(38, 34, 27, 0.05); }
+.field__go {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 3px 6px 2px;
+  background: var(--ink);
+  color: var(--card);
+  font: 500 0.5625rem/1 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 0.15s ease;
+}
+.field--link:hover .field__go { transform: translate(1px, -1px); }
+.go-click { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .go-tap { display: none; }
+  .go-click { display: inline; }
+}
+/* "Open to" row, with a pen circle round the picked ones */
+.card-choices {
+  grid-area: choices;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(16px, 5cqw, 30px);
+  margin: clamp(14px, 3.5cqw, 20px) 0;
+  padding-inline: 4px;
+  font: 500 0.625rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.card-choices__label { color: var(--ink-muted); }
+.card-choices ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 6cqw, 34px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-choices li { position: relative; padding-block: 6px; }
+.choice-ring { display: none; }
+.is-picked .choice-ring {
+  display: block;
+  position: absolute;
+  left: -13px;
+  top: -3px;
+  width: calc(100% + 26px);
+  height: calc(100% + 6px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.choice-ring path { vector-effect: non-scaling-stroke; }
+
+.card-foot {
+  grid-area: foot;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font: 500 0.5625rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Narrow drawers (phones): the boxes go full width under the photo */
+@container (max-width: 440px) {
+  .contact-card {
+    grid-template-columns: minmax(0, 1fr) 31%;
+    grid-template-areas:
+      "head    photo"
+      "id      id"
+      "choices choices"
+      "reach   reach"
+      "foot    foot";
+  }
+  .card-id { margin-top: 14px; }
+  .card-photo { padding: 5px 5px 18px; }
+}
+
+/* ---------- The drawer slides open, then the card drops in ----------
+   Plays every time the Contact screen opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .contact { animation: fade-in 0.3s ease both; }
+  .js .drawer { animation: drawer-open 1.05s 0.3s both; }
+  .js .contact-card { animation: card-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both; }
+  .js .card-photo { animation: photo-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s both; }
+  .js .choice-ring path { animation: ring 0.7s ease-in-out 2.35s both; }
+}
+
+/* starts pushed in, so only its front shows; stops with a small bump */
+@keyframes drawer-open {
+  from {
+    transform: translateY(calc(-100% + var(--front-h)));
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.25, 1);
+  }
+  88% { transform: translateY(4px); animation-timing-function: ease-in-out; }
+  to { transform: none; }
+}
+@keyframes card-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.06) rotate(-3deg);
+    box-shadow: 0 30px 40px -10px rgba(0, 0, 0, 0.3);
+  }
+  50% { opacity: 1; }
+}
+@keyframes photo-in {
+  from { opacity: 0; transform: translate(26px, -12px) rotate(10deg); }
+}
+@keyframes ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Less motion for people who ask for it ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
